@@ -1,0 +1,13 @@
+{
+  "name":"MOMENT Finance",
+  "short_name":"MOMENT",
+  "description":"Нежный и удобный учёт личных финансов",
+  "lang":"ru",
+  "start_url":"./",
+  "scope":"./",
+  "display":"standalone",
+  "orientation":"portrait",
+  "background_color":"#f6f1e8",
+  "theme_color":"#f6f1e8",
+  "icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
