@@ -62,7 +62,7 @@ function removePin(){if(!db.pinHash){alert('PIN не установлен.');ret
 async function verifyPin(p){let hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(p));let v=Array.from(new Uint8Array(hash)).map(x=>x.toString(16).padStart(2,'0')).join('');return v===db.pinHash}
 
 processRecurring();render();
-if(db.pinHash){let p=prompt('Введите PIN-код MOMENT Finance');if(p!==null)verifyPin(p).then(ok=>{if(!ok){document.body.innerHTML='<main class="app"><h2>Доступ закрыт</h2><p>Неверный PIN-код. Закройте и снова откройте приложение.</p></main>'}})}
+if(db.pinHash){let p=prompt('Введите PIN-код MOMENT Finance');if(p===null){document.body.innerHTML='<main class="app"><h2>Доступ закрыт</h2><p>Для входа нужен PIN-код.</p></main>'}else verifyPin(p).then(ok=>{if(!ok){document.body.innerHTML='<main class="app"><h2>Доступ закрыт</h2><p>Неверный PIN-код. Закройте и снова откройте приложение.</p></main>'}})}
 if('serviceWorker'render();
 if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
 </script></body></html>
